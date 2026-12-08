@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tutor-router</title>
+<style>
+  :root { color-scheme: light dark; --ok: #1a7f37; --bad: #b42318; --warn: #9a6700; --muted: #6b7280; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+  p.lede { color: var(--muted); margin-top: 0; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem; }
+  .row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+  button { font: inherit; padding: 0.4rem 1.2rem; cursor: pointer; }
+  ol#log { color: var(--muted); padding-left: 1.2rem; }
+  .badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; color: #fff; font-weight: 600; }
+  .verified { background: var(--ok); } .unverified { background: var(--bad); }
+  .not_sure { background: var(--warn); } .failed { background: var(--bad); }
+  pre { background: rgba(127,127,127,0.12); padding: 0.75rem; overflow-x: auto; white-space: pre-wrap; }
+  details { margin: 0.5rem 0; }
+  #answer { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>tutor-router</h1>
+<p class="lede">Ask a math, code or general question. An answer is marked verified only after its check passes.</p>
+
+<form id="ask">
+  <label for="question">Question</label>
+  <textarea id="question" rows="3" required>Solve x^2 - 5x + 6 = 0</textarea>
+  <details>
+    <summary>Options</summary>
+    <div class="row">
+      <label>Route <select id="route">
+        <option value="">automatic</option><option>math</option><option>code</option><option>general</option>
+      </select></label>
+      <label>Attempts <input id="attempts" type="number" min="1" max="6" value="3"></label>
+    </div>
+    <label for="tests">Tests for code questions (one assert per line, optional)</label>
+    <textarea id="tests" rows="3" placeholder="assert add(2, 3) == 5"></textarea>
+  </details>
+  <div class="row"><button type="submit">Ask</button></div>
+</form>
+
+<ol id="log"></ol>
+<section id="result" hidden>
+  <p><span id="status" class="badge"></span> <span id="note"></span></p>
+  <div id="answer"></div>
+  <details open><summary>Check</summary><pre id="check"></pre></details>
+  <details><summary>Artifacts</summary><pre id="artifacts"></pre></details>
+  <details><summary>Route</summary><pre id="routeinfo"></pre></details>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+function logLine(text) { const li = document.createElement("li"); li.textContent = text; $("log").append(li); }
+
+function show(result) {
+  $("result").hidden = false;
+  $("status").textContent = result.status.replace("_", " ");
+  $("status").className = "badge " + result.status;
+  $("note").textContent = result.note;
+  $("answer").textContent = result.answer ?? "";
+  const c = result.check;
+  $("check").textContent = [c.name + ": " + c.summary, ...c.details].join("\n");
+  $("artifacts").textContent = JSON.stringify(result.artifacts, null, 2);
+  $("routeinfo").textContent = JSON.stringify(result.route, null, 2);
+}
+
+function handle(event, data) {
+  if (event === "route") logLine(`routed to ${data.label} (${data.source}, confidence ${data.confidence.toFixed(2)})`);
+  else if (event === "attempt") logLine(data.drafted ? `${data.agent} agent drafted an answer` : `${data.agent} agent failed: ${data.error}`);
+  else if (event === "check") logLine(`attempt ${data.attempt}: ${data.passed ? "check passed" : "check failed"} - ${data.summary}`);
+  else if (event === "result") show(data);
+  else if (event === "error") logLine("error: " + data.detail);
+}
+
+$("ask").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("log").replaceChildren(); $("result").hidden = true;
+  const tests = $("tests").value.split("\n").map((s) => s.trim()).filter(Boolean);
+  const body = { question: $("question").value, max_attempts: Number($("attempts").value) || null };
+  if (tests.length) body.tests = tests;
+  if ($("route").value) body.route = $("route").value;
+  const res = await fetch("/v1/ask/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!res.ok) { logLine(`HTTP ${res.status}: ${(await res.json()).detail ?? ""}`); return; }
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += value;
+    let cut;
+    while ((cut = buffer.indexOf("\n\n")) >= 0) {
+      const chunk = buffer.slice(0, cut); buffer = buffer.slice(cut + 2);
+      const event = /^event: (.*)$/m.exec(chunk)?.[1];
+      const data = /^data: (.*)$/m.exec(chunk)?.[1];
+      if (event && data) handle(event, JSON.parse(data));
+    }
+  }
+});
+</script>
+</body>
+</html>
