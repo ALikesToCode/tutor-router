@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from ..llm import LLM, Completion, Message
+from ..llm import LLM, Completion, LLMError, Message
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -41,25 +41,40 @@ def run_parallel[T, R](items: Iterable[T], fn: Callable[[T], R], workers: int) -
 
 @dataclass
 class RecordingLLM:
-    """Wraps an LLM and counts calls, errors and the model each response names."""
+    """Wraps an LLM and counts calls, errors and the model each response names.
+
+    Evaluation runs only: a rate-limited call (HTTP 429, no output produced) is retried
+    after a pause, up to ``rate_limit_retries`` times, so that free-tier quotas measure
+    as waiting time rather than as wrong answers. Every retry is counted in the report.
+    """
 
     inner: LLM
+    rate_limit_retries: int = 3
+    rate_limit_wait_s: float = 20.0
     calls: int = 0
     errors: int = 0
+    rate_limit_retried: int = 0
     models: Counter[str] = field(default_factory=Counter)
     seconds: float = 0.0
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
     def complete(self, messages: list[Message], *, max_tokens: int | None = None) -> Completion:
         started = time.monotonic()
-        try:
-            result = self.inner.complete(messages, max_tokens=max_tokens)
-        except Exception:
-            with self._lock:
-                self.calls += 1
-                self.errors += 1
-                self.seconds += time.monotonic() - started
-            raise
+        for attempt in range(self.rate_limit_retries + 1):
+            try:
+                result = self.inner.complete(messages, max_tokens=max_tokens)
+                break
+            except LLMError as exc:
+                if "429" in str(exc) and attempt < self.rate_limit_retries:
+                    with self._lock:
+                        self.rate_limit_retried += 1
+                    time.sleep(self.rate_limit_wait_s * (attempt + 1))
+                    continue
+                with self._lock:
+                    self.calls += 1
+                    self.errors += 1
+                    self.seconds += time.monotonic() - started
+                raise
         with self._lock:
             self.calls += 1
             self.models[result.model] += 1
@@ -70,8 +85,9 @@ class RecordingLLM:
         return {
             "calls": self.calls,
             "errors": self.errors,
+            "rate_limit_retries": self.rate_limit_retried,
             "models": dict(self.models.most_common()),
-            "seconds_in_llm": round(self.seconds, 1),
+            "seconds_incl_waits": round(self.seconds, 1),
         }
 
 
