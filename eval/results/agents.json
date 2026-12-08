@@ -1,0 +1,1297 @@
+{
+  "command": "tutor-eval agents --workers 2 --out eval/results/agents.json",
+  "date_utc": "2026-12-08T04:19:48Z",
+  "commit": "af96192",
+  "dataset": "eval/agent_set.jsonl",
+  "settings": {
+    "max_attempts": 3
+  },
+  "llm": {
+    "configured_model": "free:text",
+    "calls": 65,
+    "errors": 2,
+    "rate_limit_retries": 4,
+    "models": {
+      "qwen/qwen3.8-27b": 41,
+      "glm-4.5-flash": 8,
+      "nvidia/nemotron-3-ultra-550b-a55b:free": 4,
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 3,
+      "nvidia/nemotron-3.5-super-vl:free": 3,
+      "liquid/lfm-3-1.7b:free": 2,
+      "recursive/flint-v1.1:free": 1,
+      "nvidia/nemotron-3.5-lightning:free": 1
+    },
+    "seconds_incl_waits": 676.7
+  },
+  "metrics": {
+    "math": {
+      "n": 20,
+      "status": {
+        "verified": 20
+      },
+      "check_passed": 20,
+      "first_try_passed": 19,
+      "mean_attempts": 1.05,
+      "passed_and_matches_reference": 20,
+      "unverified_but_matches_reference": 0,
+      "unverified_n": 0
+    },
+    "code": {
+      "n": 20,
+      "status": {
+        "verified": 20
+      },
+      "check_passed": 20,
+      "first_try_passed": 16,
+      "mean_attempts": 1.25,
+      "passed_and_matches_reference": 20,
+      "unverified_but_matches_reference": 0,
+      "unverified_n": 0
+    },
+    "general": {
+      "n": 20,
+      "status": {
+        "verified": 15,
+        "not_sure": 5
+      },
+      "check_passed": 20,
+      "first_try_passed": 20,
+      "mean_attempts": 1.0,
+      "passed_and_matches_reference": 20,
+      "unverified_but_matches_reference": 0,
+      "unverified_n": 0
+    }
+  },
+  "results": [
+    {
+      "id": "m01",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 2,
+      "first_try_passed": false,
+      "check": "SymPy confirmed the answer (substitution)",
+      "attempt_checks": [
+        {
+          "passed": false,
+          "summary": "SymPy found the answer wrong or incomplete",
+          "details": [
+            "x = 7/2 - sqrt(29)/2 does not satisfy x**2 - 7*x + 10 = 0 (residual 5)",
+            "x = sqrt(29)/2 + 7/2 does not satisfy x**2 - 7*x + 10 = 0 (residual 5)",
+            "missing solution(s): x = 2; x = 5"
+          ]
+        },
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (substitution)",
+          "details": [
+            "all 2 solution(s) satisfy every equation",
+            "the set is complete: it matches the solutions SymPy finds"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m02",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (substitution)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (substitution)",
+          "details": [
+            "all 1 solution(s) satisfy every equation",
+            "the set is complete: it matches the solutions SymPy finds"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m03",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (differentiate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (differentiate)",
+          "details": [
+            "d^1/dx^1 of x**3*log(x) matches 3*x**2*log(x) + x**2 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m04",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (differentiate-antiderivative)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (differentiate-antiderivative)",
+          "details": [
+            "d/dx of x**4 - x**2 + x gives back 4*x**3 - 2*x + 1 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m05",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (quadrature)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (quadrature)",
+          "details": [
+            "numeric integral of sin(x) from 0 to pi is 2; claimed 2"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m06",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (limit)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (limit)",
+          "details": [
+            "SymPy limit is 4; claimed 4 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m07",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (simplify)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (simplify)",
+          "details": [
+            "x + 1 equals (x**2 + 2*x + 1)/(x + 1) (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
+    },
+    {
+      "id": "m08",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (factor)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (factor)",
+          "details": [
+            "(x - 4)*(x + 4) equals x**2 - 16 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ]
+    },
+    {
+      "id": "m09",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (evaluate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (evaluate)",
+          "details": [
+            "36 equals 36.0000000000000 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m10",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (evaluate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (evaluate)",
+          "details": [
+            "1/6 equals 1/6 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m11",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (evaluate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (evaluate)",
+          "details": [
+            "720 equals 720 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "recursive/flint-v1.1:free"
+      ]
+    },
+    {
+      "id": "m12",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (differentiate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (differentiate)",
+          "details": [
+            "d^2/dx^2 of exp(2*x) matches 4*exp(2*x) (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m13",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (evaluate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (evaluate)",
+          "details": [
+            "15 equals 15 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m14",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (evaluate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (evaluate)",
+          "details": [
+            "36*pi equals 36*pi (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m15",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (substitution)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (substitution)",
+          "details": [
+            "all 1 solution(s) satisfy every equation",
+            "the set is complete: it matches the solutions SymPy finds"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
+    },
+    {
+      "id": "m16",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (limit)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (limit)",
+          "details": [
+            "SymPy limit is 5; claimed 5 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
+    },
+    {
+      "id": "m17",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (differentiate-antiderivative)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (differentiate-antiderivative)",
+          "details": [
+            "d/dx of x*exp(x) - exp(x) gives back x*exp(x) (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m18",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (substitution)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (substitution)",
+          "details": [
+            "all 1 solution(s) satisfy every equation",
+            "the set is complete: it matches the solutions SymPy finds"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m19",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (evaluate)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (evaluate)",
+          "details": [
+            "8000 equals 8000 (symbolic)"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "m20",
+      "agent": "math",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "SymPy confirmed the answer (substitution)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "SymPy confirmed the answer (substitution)",
+          "details": [
+            "all 1 solution(s) satisfy every equation",
+            "the set is complete: it matches the solutions SymPy finds"
+          ]
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ]
+    },
+    {
+      "id": "c01",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3.5-super-vl:free"
+      ]
+    },
+    {
+      "id": "c02",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c03",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 2,
+      "first_try_passed": false,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": false,
+          "summary": "no assert tests to run, so the code cannot be checked",
+          "details": [
+            "give tests or ask again; the reply had no assert statements"
+          ]
+        },
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "liquid/lfm-3-1.7b:free",
+        "nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    {
+      "id": "c04",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3.5-super-vl:free"
+      ]
+    },
+    {
+      "id": "c05",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c06",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 3,
+      "first_try_passed": false,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": false,
+          "summary": "5/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": [
+            "FAILED assert count_vowels(\"PYTHON\") == 0 -> assertion failed: left side was 1, right side 0"
+          ]
+        },
+        {
+          "passed": false,
+          "summary": "the model did not return a usable reply",
+          "details": [
+            "InternalServerError: Error code: 503 - No free provider produced a valid response. Wait for retry_after before retrying; no paid model was used."
+          ]
+        },
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c07",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "liquid/lfm-3-1.7b:free"
+      ]
+    },
+    {
+      "id": "c08",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c09",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 2,
+      "first_try_passed": false,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": false,
+          "summary": "tests do not parse: invalid syntax (line 1)",
+          "details": [
+            "tests do not parse: invalid syntax (line 1)"
+          ]
+        },
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ]
+    },
+    {
+      "id": "c10",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c11",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 2,
+      "first_try_passed": false,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": false,
+          "summary": "the model did not return a usable reply",
+          "details": [
+            "InternalServerError: Error code: 503 - No free provider produced a valid response. Wait for retry_after before retrying; no paid model was used."
+          ]
+        },
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c12",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c13",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c14",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c15",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c16",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c17",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c18",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "c19",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "6/6 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "c20",
+      "agent": "code",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "5/5 generated tests passed in the sandbox (tests written by the model; review them)",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "g01",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "g02",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 92% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 92% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g03",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "3/3 citations quote their passage verbatim; 79% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "3/3 citations quote their passage verbatim; 79% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g04",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g05",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 78% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 78% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g06",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 85% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 85% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "g07",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "g08",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 83% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 83% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g09",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 56% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 56% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g10",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "2/2 citations quote their passage verbatim; 57% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "2/2 citations quote their passage verbatim; 57% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g11",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 100% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "g12",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 80% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 80% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g13",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 67% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 67% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g14",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 78% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 78% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g15",
+      "agent": "general",
+      "status": "verified",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "1/1 citations quote their passage verbatim; 83% of answer words are in the cited passages",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "1/1 citations quote their passage verbatim; 83% of answer words are in the cited passages",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "g16",
+      "agent": "general",
+      "status": "not_sure",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "no supporting passage (best retrieval score none is below 2); answered 'not sure'",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "no supporting passage (best retrieval score none is below 2); answered 'not sure'",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": []
+    },
+    {
+      "id": "g17",
+      "agent": "general",
+      "status": "not_sure",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "id": "g18",
+      "agent": "general",
+      "status": "not_sure",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g19",
+      "agent": "general",
+      "status": "not_sure",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    {
+      "id": "g20",
+      "agent": "general",
+      "status": "not_sure",
+      "attempts": 1,
+      "first_try_passed": true,
+      "check": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+      "attempt_checks": [
+        {
+          "passed": true,
+          "summary": "no supporting passage (the model found no passage that answers the question); answered 'not sure'",
+          "details": []
+        }
+      ],
+      "matches_reference": true,
+      "models": [
+        "qwen/qwen3.8-27b"
+      ]
+    }
+  ]
+}

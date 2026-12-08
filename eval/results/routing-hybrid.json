@@ -1,0 +1,1570 @@
+{
+  "command": "tutor-eval routing --mode hybrid --workers 2 --out eval/results/routing-hybrid.json",
+  "date_utc": "2026-12-08T04:10:19Z",
+  "commit": "2fcc737",
+  "dataset": "eval/routing_set.jsonl",
+  "settings": {
+    "mode": "hybrid",
+    "threshold": 0.8
+  },
+  "llm": {
+    "configured_model": "free:text",
+    "calls": 91,
+    "errors": 4,
+    "rate_limit_retries": 4,
+    "models": {
+      "qwen/qwen3.8-27b": 82,
+      "glm-4.5-flash": 3,
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 1,
+      "nvidia/nemotron-3.5-super-vl:free": 1
+    },
+    "seconds_incl_waits": 410.7
+  },
+  "metrics": {
+    "n": 150,
+    "correct": 149,
+    "accuracy": 0.9933,
+    "clear_correct": 119,
+    "clear_n": 120,
+    "ambiguous_correct": 30,
+    "ambiguous_n": 30,
+    "confusion": {
+      "math": {
+        "math": 50,
+        "code": 0,
+        "general": 0
+      },
+      "code": {
+        "math": 0,
+        "code": 50,
+        "general": 0
+      },
+      "general": {
+        "math": 1,
+        "code": 0,
+        "general": 49
+      }
+    },
+    "per_source": {
+      "llm": {
+        "n": 85,
+        "correct": 85
+      },
+      "rules": {
+        "n": 59,
+        "correct": 59
+      },
+      "rules_fallback": {
+        "n": 6,
+        "correct": 5
+      }
+    },
+    "per_label_recall": {
+      "math": 1.0,
+      "code": 1.0,
+      "general": 0.98
+    }
+  },
+  "results": [
+    {
+      "id": "r001",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:coefficient, math:equation, math:numbers"
+    },
+    {
+      "id": "r002",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9965,
+      "reason": "rules fired: math:power-notation, math:coefficient, math:equation, math:arithmetic, math:math-noun, math:numbers"
+    },
+    {
+      "id": "r003",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8908,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:math-function, general:explain"
+    },
+    {
+      "id": "r004",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9951,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r005",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9647,
+      "reason": "rules fired: math:math-verb, math:calculus-noun, math:math-function"
+    },
+    {
+      "id": "r006",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9931,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:arithmetic, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r007",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9951,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r008",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9334,
+      "reason": "rules fired: math:power-notation, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r009",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9904,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:math-function, math:numbers"
+    },
+    {
+      "id": "r010",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): simple percentage calculation"
+    },
+    {
+      "id": "r011",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): Calculate area of a rectangle"
+    },
+    {
+      "id": "r012",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): word problem requiring distance calculation"
+    },
+    {
+      "id": "r013",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:coefficient, math:equation, math:numbers"
+    },
+    {
+      "id": "r014",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): probability calculation"
+    },
+    {
+      "id": "r015",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): permutation calculation"
+    },
+    {
+      "id": "r016",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:coefficient"
+    },
+    {
+      "id": "r017",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): computing a specific numerical sum"
+    },
+    {
+      "id": "r018",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): requires computing a numerical result"
+    },
+    {
+      "id": "r019",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9904,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:math-function, math:numbers"
+    },
+    {
+      "id": "r020",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): computing a geometric area"
+    },
+    {
+      "id": "r021",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): arithmetic calculation"
+    },
+    {
+      "id": "r022",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9987,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:equation, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r023",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): requesting an integral"
+    },
+    {
+      "id": "r024",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): computing a factorial expression"
+    },
+    {
+      "id": "r025",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): Solving for original price"
+    },
+    {
+      "id": "r026",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: math:calculus-noun, math:equation, math:math-function"
+    },
+    {
+      "id": "r027",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): requires computing a geometric value"
+    },
+    {
+      "id": "r028",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:coefficient, math:equation, math:numbers"
+    },
+    {
+      "id": "r029",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9904,
+      "reason": "rules fired: math:math-verb, math:calculus-noun, math:coefficient, math:math-function, math:numbers"
+    },
+    {
+      "id": "r030",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): calculating slope from coordinates"
+    },
+    {
+      "id": "r031",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): computing the mean of a dataset"
+    },
+    {
+      "id": "r032",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: math:math-verb, math:power-notation"
+    },
+    {
+      "id": "r033",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:math-function, math:numbers"
+    },
+    {
+      "id": "r034",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): computing a specific number"
+    },
+    {
+      "id": "r035",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: math:math-function, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r036",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): Solving an absolute value equation"
+    },
+    {
+      "id": "r037",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): computing a determinant"
+    },
+    {
+      "id": "r038",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): computing a logarithm"
+    },
+    {
+      "id": "r039",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: math:arithmetic, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r040",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules_fallback",
+      "confidence": 0.411,
+      "reason": "rules fired: math:numbers; LLM classifier failed: InternalServerError: Error code: 503 - No free provider produced a valid response. Wait for retry_after before retrying;"
+    },
+    {
+      "id": "r041",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): requires calculating combinations"
+    },
+    {
+      "id": "r042",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.99,
+      "reason": "LLM (nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free): asks for numeric bit count"
+    },
+    {
+      "id": "r043",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): base conversion calculation"
+    },
+    {
+      "id": "r044",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): computing a modular arithmetic result"
+    },
+    {
+      "id": "r045",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8908,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:math-function, general:explain"
+    },
+    {
+      "id": "r046",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9647,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:coefficient, math:numbers"
+    },
+    {
+      "id": "r047",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: math:power-notation, math:equation, math:numbers"
+    },
+    {
+      "id": "r048",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): requires combinatorial calculation"
+    },
+    {
+      "id": "r049",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: math:power-notation, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r050",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules_fallback",
+      "confidence": 0.6129,
+      "reason": "rules fired: math:equation, math:compute-verb, code:code-noun, general:history-fact; LLM classifier failed: no JSON object found in the model reply"
+    },
+    {
+      "id": "r051",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r052",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules_fallback",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:language; LLM classifier failed: no JSON object found in the model reply"
+    },
+    {
+      "id": "r053",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r054",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:write-code, code:code-syntax"
+    },
+    {
+      "id": "r055",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r056",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): Asks for Python code to reverse a list"
+    },
+    {
+      "id": "r057",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r058",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request to implement a program"
+    },
+    {
+      "id": "r059",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r060",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:language, code:write-code"
+    },
+    {
+      "id": "r061",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r062",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): debugging a Python function"
+    },
+    {
+      "id": "r063",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r064",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r065",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:language, code:write-code"
+    },
+    {
+      "id": "r066",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r067",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8573,
+      "reason": "rules fired: math:numbers, code:code-noun, code:code-syntax"
+    },
+    {
+      "id": "r068",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request to write a program"
+    },
+    {
+      "id": "r069",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): request to implement a data structure"
+    },
+    {
+      "id": "r070",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r071",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): predicting code output"
+    },
+    {
+      "id": "r072",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r073",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request to implement a sorting algorithm"
+    },
+    {
+      "id": "r074",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r075",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): debugging a Python error"
+    },
+    {
+      "id": "r076",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r077",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.872,
+      "reason": "rules fired: math:math-noun, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r078",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request to implement a class"
+    },
+    {
+      "id": "r079",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r080",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:language, code:write-code"
+    },
+    {
+      "id": "r081",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asking for a programming solution"
+    },
+    {
+      "id": "r082",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.872,
+      "reason": "rules fired: math:math-noun, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r083",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r084",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): request to refactor code"
+    },
+    {
+      "id": "r085",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules_fallback",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:language; LLM classifier failed: InternalServerError: Error code: 503 - No free provider produced a valid response. Wait for retry_after before retrying;"
+    },
+    {
+      "id": "r086",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (glm-4.5-flash): bash command request"
+    },
+    {
+      "id": "r087",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.99,
+      "reason": "LLM (qwen/qwen3.8-27b): request to implement an algorithm"
+    },
+    {
+      "id": "r088",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r089",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): debugging Python error"
+    },
+    {
+      "id": "r090",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r091",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request to write a Python function"
+    },
+    {
+      "id": "r092",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): requests code to be written"
+    },
+    {
+      "id": "r093",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): Predicting output of Python expression"
+    },
+    {
+      "id": "r094",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): asks how to implement calculation in a program"
+    },
+    {
+      "id": "r095",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.872,
+      "reason": "rules fired: math:math-noun, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r096",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: code:language, code:code-noun"
+    },
+    {
+      "id": "r097",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request to write a program"
+    },
+    {
+      "id": "r098",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): requests writing a loop program"
+    },
+    {
+      "id": "r099",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r100",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): asking for Python implementation"
+    },
+    {
+      "id": "r101",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for biological explanation"
+    },
+    {
+      "id": "r102",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): Biology fact question"
+    },
+    {
+      "id": "r103",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r104",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): Request for a factual explanation"
+    },
+    {
+      "id": "r105",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): definition of a geological concept"
+    },
+    {
+      "id": "r106",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact"
+    },
+    {
+      "id": "r107",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for a physics definition"
+    },
+    {
+      "id": "r108",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for biological explanation"
+    },
+    {
+      "id": "r109",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for factual explanation"
+    },
+    {
+      "id": "r110",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact question"
+    },
+    {
+      "id": "r111",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for biological fact/explanation"
+    },
+    {
+      "id": "r112",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact question"
+    },
+    {
+      "id": "r113",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r114",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): Factual biology question"
+    },
+    {
+      "id": "r115",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for scientific explanation"
+    },
+    {
+      "id": "r116",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact"
+    },
+    {
+      "id": "r117",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for a conceptual explanation"
+    },
+    {
+      "id": "r118",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for scientific explanation"
+    },
+    {
+      "id": "r119",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (nvidia/nemotron-3.5-super-vl:free): The user is asking for an explanation of an economic concept, not a computation or code task."
+    },
+    {
+      "id": "r120",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r121",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules_fallback",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact; LLM classifier failed: InternalServerError: Error code: 503 - No free provider produced a valid response. Wait for retry_after before retrying;"
+    },
+    {
+      "id": "r122",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): definition of a biological process"
+    },
+    {
+      "id": "r123",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact and explanation"
+    },
+    {
+      "id": "r124",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for historical fact"
+    },
+    {
+      "id": "r125",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical explanation"
+    },
+    {
+      "id": "r126",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): definition of economic concept"
+    },
+    {
+      "id": "r127",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact"
+    },
+    {
+      "id": "r128",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r129",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r130",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact question"
+    },
+    {
+      "id": "r131",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r132",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for a scientific explanation"
+    },
+    {
+      "id": "r133",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r134",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for definition"
+    },
+    {
+      "id": "r135",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for biological explanation"
+    },
+    {
+      "id": "r136",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): Biology fact question"
+    },
+    {
+      "id": "r137",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r138",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact"
+    },
+    {
+      "id": "r139",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for concept explanation"
+    },
+    {
+      "id": "r140",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules_fallback",
+      "confidence": 0.3333,
+      "reason": "rules fired: none; LLM classifier failed: InternalServerError: Error code: 503 - No free provider produced a valid response. Wait for retry_after before retrying;"
+    },
+    {
+      "id": "r141",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for concept explanation"
+    },
+    {
+      "id": "r142",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): request for conceptual explanation"
+    },
+    {
+      "id": "r143",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for concept explanation"
+    },
+    {
+      "id": "r144",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for conceptual explanation"
+    },
+    {
+      "id": "r145",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 1.0,
+      "reason": "LLM (qwen/qwen3.8-27b): historical fact"
+    },
+    {
+      "id": "r146",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): asking for definition/explanation"
+    },
+    {
+      "id": "r147",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for conceptual explanation"
+    },
+    {
+      "id": "r148",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for conceptual explanation of data types"
+    },
+    {
+      "id": "r149",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.98,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for conceptual explanation of time complexity"
+    },
+    {
+      "id": "r150",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "llm",
+      "confidence": 0.95,
+      "reason": "LLM (qwen/qwen3.8-27b): asks for conceptual explanation"
+    }
+  ]
+}
