@@ -1,0 +1,150 @@
+{"id": "r001", "question": "Solve 3x + 7 = 22 for x.", "label": "math", "ambiguous": false}
+{"id": "r002", "question": "Find the roots of x^2 - 7x + 10 = 0.", "label": "math", "ambiguous": false}
+{"id": "r003", "question": "What is the derivative of x^3 * ln(x)?", "label": "math", "ambiguous": false}
+{"id": "r004", "question": "Integrate 4x^3 - 2x + 1 with respect to x.", "label": "math", "ambiguous": false}
+{"id": "r005", "question": "Evaluate the integral of sin(x) from 0 to pi.", "label": "math", "ambiguous": false}
+{"id": "r006", "question": "Compute the limit of (x^2 - 4)/(x - 2) as x approaches 2.", "label": "math", "ambiguous": false}
+{"id": "r007", "question": "Simplify (x^2 + 2x + 1)/(x + 1).", "label": "math", "ambiguous": false}
+{"id": "r008", "question": "Factor x^2 - 16.", "label": "math", "ambiguous": false}
+{"id": "r009", "question": "Expand (2x - 3)^2.", "label": "math", "ambiguous": false}
+{"id": "r010", "question": "What is 15% of 240?", "label": "math", "ambiguous": false}
+{"id": "r011", "question": "A rectangle is 12 cm long and 7 cm wide. What is its area?", "label": "math", "ambiguous": false}
+{"id": "r012", "question": "If a car travels at 80 km/h for 3.5 hours, how far does it go?", "label": "math", "ambiguous": false}
+{"id": "r013", "question": "Solve the system 2x + y = 11 and x - y = 1.", "label": "math", "ambiguous": false}
+{"id": "r014", "question": "What is the probability of rolling a sum of 7 with two fair dice?", "label": "math", "ambiguous": false}
+{"id": "r015", "question": "How many ways can 6 different books be arranged on a shelf?", "label": "math", "ambiguous": false}
+{"id": "r016", "question": "Find the second derivative of e^(2x).", "label": "math", "ambiguous": false}
+{"id": "r017", "question": "What is the sum of the first 100 positive integers?", "label": "math", "ambiguous": false}
+{"id": "r018", "question": "Calculate the hypotenuse of a right triangle with legs 9 and 12.", "label": "math", "ambiguous": false}
+{"id": "r019", "question": "Differentiate cos(3x) * x^2.", "label": "math", "ambiguous": false}
+{"id": "r020", "question": "Find the area of a circle with radius 5.", "label": "math", "ambiguous": false}
+{"id": "r021", "question": "What is 2^10 minus 3^5?", "label": "math", "ambiguous": false}
+{"id": "r022", "question": "Solve x^2 + 6x + 9 = 0.", "label": "math", "ambiguous": false}
+{"id": "r023", "question": "Find the antiderivative of 1/x.", "label": "math", "ambiguous": false}
+{"id": "r024", "question": "Compute 7! / (4! * 3!).", "label": "math", "ambiguous": false}
+{"id": "r025", "question": "A shirt costs $40 after a 20% discount. What was the original price?", "label": "math", "ambiguous": false}
+{"id": "r026", "question": "Find dy/dx if y = sqrt(x) + 1/x.", "label": "math", "ambiguous": false}
+{"id": "r027", "question": "What is the volume of a sphere of radius 3?", "label": "math", "ambiguous": false}
+{"id": "r028", "question": "Solve for t: 5t - 3 = 2t + 9.", "label": "math", "ambiguous": false}
+{"id": "r029", "question": "Evaluate the limit of sin(5x)/x as x goes to 0.", "label": "math", "ambiguous": false}
+{"id": "r030", "question": "What is the slope of the line through (1, 2) and (4, 11)?", "label": "math", "ambiguous": false}
+{"id": "r031", "question": "Find the mean of 4, 8, 15, 16, 23 and 42.", "label": "math", "ambiguous": false}
+{"id": "r032", "question": "Integrate x*e^x dx.", "label": "math", "ambiguous": false}
+{"id": "r033", "question": "Simplify sin(x)^2 + cos(x)^2.", "label": "math", "ambiguous": false}
+{"id": "r034", "question": "What is the greatest common divisor of 84 and 126?", "label": "math", "ambiguous": false}
+{"id": "r035", "question": "If 3 pens cost $4.50, how much do 7 pens cost?", "label": "math", "ambiguous": false}
+{"id": "r036", "question": "Solve |x - 3| = 5.", "label": "math", "ambiguous": false}
+{"id": "r037", "question": "Find the determinant of the matrix [[2, 3], [1, 4]].", "label": "math", "ambiguous": false}
+{"id": "r038", "question": "What is log base 2 of 64?", "label": "math", "ambiguous": false}
+{"id": "r039", "question": "Compute 3/4 + 5/6.", "label": "math", "ambiguous": false}
+{"id": "r040", "question": "A population doubles every 3 years. Starting at 500, how large is it after 12 years?", "label": "math", "ambiguous": false}
+{"id": "r041", "question": "If you compare every pair of items in a list of 20, how many comparisons is that?", "label": "math", "ambiguous": true, "why_ambiguous": "counting question phrased around a list"}
+{"id": "r042", "question": "How many bits are needed to write the number 1000 in binary?", "label": "math", "ambiguous": true, "why_ambiguous": "binary is also a general and a code topic"}
+{"id": "r043", "question": "Convert 45 to binary.", "label": "math", "ambiguous": true, "why_ambiguous": "could be a code request"}
+{"id": "r044", "question": "What is the value of 17 mod 5?", "label": "math", "ambiguous": true, "why_ambiguous": "mod is also a programming operator"}
+{"id": "r045", "question": "Explain how to find the derivative of x^2 sin(x) and give the result.", "label": "math", "ambiguous": true, "why_ambiguous": "starts with explain but asks for a result"}
+{"id": "r046", "question": "Show from the limit definition that the derivative of x^2 is 2x.", "label": "math", "ambiguous": true, "why_ambiguous": "a derivation, close to an explanation"}
+{"id": "r047", "question": "A ball is thrown straight up at 20 m/s. With g = 9.8 m/s^2, how long until it reaches its highest point?", "label": "math", "ambiguous": true, "why_ambiguous": "physics, could look general"}
+{"id": "r048", "question": "What is the probability that a random binary string of length 4 has exactly two 1s?", "label": "math", "ambiguous": true, "why_ambiguous": "binary string sounds like code"}
+{"id": "r049", "question": "If a kilobyte is 2^10 bytes, how many bytes are in 3 kilobytes?", "label": "math", "ambiguous": true, "why_ambiguous": "computing units"}
+{"id": "r050", "question": "A loop runs n times inside another loop that runs n times. How many iterations are there in total when n = 50?", "label": "math", "ambiguous": true, "why_ambiguous": "loops sound like code"}
+{"id": "r051", "question": "Write a Python function that checks whether a string is a palindrome.", "label": "code", "ambiguous": false}
+{"id": "r052", "question": "Implement binary search in Python.", "label": "code", "ambiguous": false}
+{"id": "r053", "question": "Write a function to merge two sorted lists into one sorted list.", "label": "code", "ambiguous": false}
+{"id": "r054", "question": "Fix this code: for i in range(10) print(i)", "label": "code", "ambiguous": false}
+{"id": "r055", "question": "Write a Python class for a stack with push, pop and peek.", "label": "code", "ambiguous": false}
+{"id": "r056", "question": "How do I reverse a list in Python without using reverse()?", "label": "code", "ambiguous": false}
+{"id": "r057", "question": "Write a function that counts the vowels in a string.", "label": "code", "ambiguous": false}
+{"id": "r058", "question": "Implement FizzBuzz for the numbers 1 to 100.", "label": "code", "ambiguous": false}
+{"id": "r059", "question": "Write a JavaScript function that removes duplicates from an array.", "label": "code", "ambiguous": false}
+{"id": "r060", "question": "Write a SQL query to find the second highest salary in an employees table.", "label": "code", "ambiguous": false}
+{"id": "r061", "question": "Write a Python function to flatten a nested list.", "label": "code", "ambiguous": false}
+{"id": "r062", "question": "My function returns None instead of the sum, why? def total(xs): s = sum(xs)", "label": "code", "ambiguous": false}
+{"id": "r063", "question": "Write a decorator that times how long a function takes.", "label": "code", "ambiguous": false}
+{"id": "r064", "question": "Implement a function that returns the n-th Fibonacci number iteratively.", "label": "code", "ambiguous": false}
+{"id": "r065", "question": "Write a Python generator that yields prime numbers.", "label": "code", "ambiguous": false}
+{"id": "r066", "question": "Write a function that validates an email address with a regex.", "label": "code", "ambiguous": false}
+{"id": "r067", "question": "Turn this loop into a list comprehension: result = []; for x in nums: if x > 0: result.append(x * 2)", "label": "code", "ambiguous": false}
+{"id": "r068", "question": "Write code to read a CSV file and print the average of the second column.", "label": "code", "ambiguous": false}
+{"id": "r069", "question": "Implement a queue using two stacks.", "label": "code", "ambiguous": false}
+{"id": "r070", "question": "Write a function that returns the most common word in a text.", "label": "code", "ambiguous": false}
+{"id": "r071", "question": "What does this code print? x = [1, 2, 3]; y = x; y.append(4); print(x)", "label": "code", "ambiguous": false}
+{"id": "r072", "question": "Write a Python function to check if two strings are anagrams.", "label": "code", "ambiguous": false}
+{"id": "r073", "question": "Implement bubble sort in Python.", "label": "code", "ambiguous": false}
+{"id": "r074", "question": "Write a function that capitalizes the first letter of every word in a sentence.", "label": "code", "ambiguous": false}
+{"id": "r075", "question": "Debug this: I get IndexError: list index out of range from for i in range(len(a) + 1): print(a[i])", "label": "code", "ambiguous": false}
+{"id": "r076", "question": "Write a recursive function that returns the power set of a list.", "label": "code", "ambiguous": false}
+{"id": "r077", "question": "Write a function to rotate a square matrix 90 degrees clockwise.", "label": "code", "ambiguous": false}
+{"id": "r078", "question": "Implement a simple LRU cache class.", "label": "code", "ambiguous": false}
+{"id": "r079", "question": "Write a function that converts Roman numerals to integers.", "label": "code", "ambiguous": false}
+{"id": "r080", "question": "Write a Python script that counts the lines in a file.", "label": "code", "ambiguous": false}
+{"id": "r081", "question": "How do I sort a list of dictionaries by the 'age' key?", "label": "code", "ambiguous": false}
+{"id": "r082", "question": "Write a function that returns the GCD of two numbers using Euclid's algorithm.", "label": "code", "ambiguous": false}
+{"id": "r083", "question": "Write a function that checks if a number is prime.", "label": "code", "ambiguous": false}
+{"id": "r084", "question": "Refactor this to avoid the nested ifs: if a: if b: return 1", "label": "code", "ambiguous": false}
+{"id": "r085", "question": "Write a TypeScript interface for a user with a name, an email and an optional age.", "label": "code", "ambiguous": false}
+{"id": "r086", "question": "Write a bash one-liner that finds all .txt files in a directory.", "label": "code", "ambiguous": false}
+{"id": "r087", "question": "Implement depth-first search on a graph given as an adjacency list.", "label": "code", "ambiguous": false}
+{"id": "r088", "question": "Write a function that returns the longest common prefix of a list of strings.", "label": "code", "ambiguous": false}
+{"id": "r089", "question": "Why does my Python code say TypeError: can only concatenate str (not \"int\") to str?", "label": "code", "ambiguous": false}
+{"id": "r090", "question": "Write a function that returns the running total of a list of numbers.", "label": "code", "ambiguous": false}
+{"id": "r091", "question": "Write a Python function that solves the quadratic equation ax^2 + bx + c = 0.", "label": "code", "ambiguous": true, "why_ambiguous": "math words, but asks for a program"}
+{"id": "r092", "question": "Write code that differentiates a polynomial given as a list of coefficients.", "label": "code", "ambiguous": true, "why_ambiguous": "calculus words, but asks for code"}
+{"id": "r093", "question": "In Python, what is 7 // 2 + 7 % 2?", "label": "code", "ambiguous": true, "why_ambiguous": "predict code output; looks like arithmetic"}
+{"id": "r094", "question": "How would I calculate compound interest in a program?", "label": "code", "ambiguous": true, "why_ambiguous": "finance arithmetic inside a program"}
+{"id": "r095", "question": "Write a function that returns the area of a circle given its radius.", "label": "code", "ambiguous": true, "why_ambiguous": "geometry formula as a function"}
+{"id": "r096", "question": "Can you show me how recursion works with a factorial function in Python?", "label": "code", "ambiguous": true, "why_ambiguous": "sounds like an explanation, wants code"}
+{"id": "r097", "question": "Write a program that prints the multiplication table for 7.", "label": "code", "ambiguous": true, "why_ambiguous": "arithmetic output"}
+{"id": "r098", "question": "Use a loop to add up the numbers from 1 to 100 and print the total.", "label": "code", "ambiguous": true, "why_ambiguous": "a sum a math agent could also give"}
+{"id": "r099", "question": "Write a function that tells whether a year is a leap year.", "label": "code", "ambiguous": true, "why_ambiguous": "calendar fact as code"}
+{"id": "r100", "question": "How do I convert a decimal number to binary in Python?", "label": "code", "ambiguous": true, "why_ambiguous": "binary conversion is also math and general"}
+{"id": "r101", "question": "Explain how photosynthesis works.", "label": "general", "ambiguous": false}
+{"id": "r102", "question": "What is the function of mitochondria?", "label": "general", "ambiguous": false}
+{"id": "r103", "question": "Why did the French Revolution begin?", "label": "general", "ambiguous": false}
+{"id": "r104", "question": "Describe the water cycle.", "label": "general", "ambiguous": false}
+{"id": "r105", "question": "What are tectonic plates?", "label": "general", "ambiguous": false}
+{"id": "r106", "question": "Who proposed the theory of continental drift?", "label": "general", "ambiguous": false}
+{"id": "r107", "question": "What is Newton's third law of motion?", "label": "general", "ambiguous": false}
+{"id": "r108", "question": "How do vaccines protect people from disease?", "label": "general", "ambiguous": false}
+{"id": "r109", "question": "What is the greenhouse effect?", "label": "general", "ambiguous": false}
+{"id": "r110", "question": "When and where did the Industrial Revolution start?", "label": "general", "ambiguous": false}
+{"id": "r111", "question": "What is the difference between prokaryotic and eukaryotic cells?", "label": "general", "ambiguous": false}
+{"id": "r112", "question": "Who invented the printing press with movable metal type?", "label": "general", "ambiguous": false}
+{"id": "r113", "question": "What happens when the price of a good is below its equilibrium price?", "label": "general", "ambiguous": false}
+{"id": "r114", "question": "What is DNA made of?", "label": "general", "ambiguous": false}
+{"id": "r115", "question": "Why do leaves look green?", "label": "general", "ambiguous": false}
+{"id": "r116", "question": "What was the Reign of Terror?", "label": "general", "ambiguous": false}
+{"id": "r117", "question": "How does herd immunity work?", "label": "general", "ambiguous": false}
+{"id": "r118", "question": "What causes earthquakes?", "label": "general", "ambiguous": false}
+{"id": "r119", "question": "Explain the law of demand.", "label": "general", "ambiguous": false}
+{"id": "r120", "question": "What is a gene?", "label": "general", "ambiguous": false}
+{"id": "r121", "question": "Who was Edward Jenner?", "label": "general", "ambiguous": false}
+{"id": "r122", "question": "What is transpiration in plants?", "label": "general", "ambiguous": false}
+{"id": "r123", "question": "Why was the steam engine important?", "label": "general", "ambiguous": false}
+{"id": "r124", "question": "What is the Declaration of the Rights of Man and of the Citizen?", "label": "general", "ambiguous": false}
+{"id": "r125", "question": "How did the printing press change Europe?", "label": "general", "ambiguous": false}
+{"id": "r126", "question": "What is inflation in an economy?", "label": "general", "ambiguous": false}
+{"id": "r127", "question": "Who was the first president of the United States?", "label": "general", "ambiguous": false}
+{"id": "r128", "question": "What is the capital of Australia?", "label": "general", "ambiguous": false}
+{"id": "r129", "question": "Describe the structure of an atom.", "label": "general", "ambiguous": false}
+{"id": "r130", "question": "What caused World War I?", "label": "general", "ambiguous": false}
+{"id": "r131", "question": "What is the theory of evolution by natural selection?", "label": "general", "ambiguous": false}
+{"id": "r132", "question": "Why is the sky blue?", "label": "general", "ambiguous": false}
+{"id": "r133", "question": "What were the main causes of the fall of the Western Roman Empire?", "label": "general", "ambiguous": false}
+{"id": "r134", "question": "Explain what an ecosystem is.", "label": "general", "ambiguous": false}
+{"id": "r135", "question": "What is the role of the Calvin cycle?", "label": "general", "ambiguous": false}
+{"id": "r136", "question": "What does a plant cell have that an animal cell does not?", "label": "general", "ambiguous": false}
+{"id": "r137", "question": "What is the difference between weather and climate?", "label": "general", "ambiguous": false}
+{"id": "r138", "question": "Who discovered penicillin?", "label": "general", "ambiguous": false}
+{"id": "r139", "question": "Explain price elasticity of demand.", "label": "general", "ambiguous": false}
+{"id": "r140", "question": "What do red blood cells do?", "label": "general", "ambiguous": false}
+{"id": "r141", "question": "What is recursion in programming?", "label": "general", "ambiguous": true, "why_ambiguous": "a programming idea, but no code asked for"}
+{"id": "r142", "question": "Explain Big-O notation.", "label": "general", "ambiguous": true, "why_ambiguous": "a computing idea with math notation"}
+{"id": "r143", "question": "What is a hash table and why is lookup fast?", "label": "general", "ambiguous": true, "why_ambiguous": "data structure explanation"}
+{"id": "r144", "question": "What does the derivative of a function mean?", "label": "general", "ambiguous": true, "why_ambiguous": "meaning of a math idea, no computation"}
+{"id": "r145", "question": "Who developed calculus?", "label": "general", "ambiguous": true, "why_ambiguous": "history fact about math"}
+{"id": "r146", "question": "What is the Pythagorean theorem?", "label": "general", "ambiguous": true, "why_ambiguous": "states a formula, computes nothing"}
+{"id": "r147", "question": "Why do computers use binary?", "label": "general", "ambiguous": true, "why_ambiguous": "computing explanation"}
+{"id": "r148", "question": "What is the difference between a list and a tuple in Python?", "label": "general", "ambiguous": true, "why_ambiguous": "names a language, asks for an explanation"}
+{"id": "r149", "question": "Why is merge sort faster than bubble sort on large lists?", "label": "general", "ambiguous": true, "why_ambiguous": "algorithm comparison, no code"}
+{"id": "r150", "question": "What is an integral used for in physics?", "label": "general", "ambiguous": true, "why_ambiguous": "calculus word, explanation wanted"}
