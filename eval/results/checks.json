@@ -1,0 +1,909 @@
+{
+  "command": "tutor-eval checks --out eval/results/checks.json",
+  "date_utc": "2026-12-08T04:10:27Z",
+  "commit": "fc29191",
+  "dataset": "eval/agent_set.jsonl",
+  "metrics": {
+    "retrieval": {
+      "answerable_n": 15,
+      "expected_doc_in_top_k": 15,
+      "unanswerable_n": 5,
+      "abstained_by_retrieval": 1
+    },
+    "math": {
+      "correct_accepted": 20,
+      "correct_n": 20,
+      "wrong_rejected": 20,
+      "wrong_n": 20
+    },
+    "code": {
+      "correct_accepted": 20,
+      "correct_n": 20,
+      "wrong_rejected": 20,
+      "wrong_n": 20
+    },
+    "general": {
+      "correct_accepted": 15,
+      "correct_n": 15,
+      "wrong_rejected": 30,
+      "wrong_n": 30
+    }
+  },
+  "results": [
+    {
+      "id": "m01",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m01",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m02",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m02",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m03",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m03",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m04",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m04",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m05",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m05",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m06",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m06",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m07",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m07",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m08",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m08",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m09",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m09",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m10",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m10",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m11",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m11",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m12",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m12",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m13",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m13",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m14",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m14",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m15",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m15",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m16",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m16",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m17",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m17",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m18",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m18",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m19",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m19",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "m20",
+      "agent": "math",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "m20",
+      "agent": "math",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c01",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c01",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c02",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c02",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c03",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c03",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c04",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c04",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c05",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c05",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c06",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c06",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c07",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c07",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c08",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c08",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c09",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c09",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c10",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c10",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c11",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c11",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c12",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c12",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c13",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c13",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c14",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c14",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c15",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c15",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c16",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c16",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c17",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c17",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c18",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c18",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c19",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c19",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "c20",
+      "agent": "code",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "c20",
+      "agent": "code",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g01",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g01",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g01",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g02",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g02",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g02",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g03",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g03",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g03",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g04",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g04",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g04",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g05",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g05",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g05",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g06",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g06",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g06",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g07",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g07",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g07",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g08",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g08",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g08",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g09",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g09",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g09",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g10",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g10",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g10",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g11",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g11",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g11",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g12",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g12",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g12",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g13",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g13",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g13",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g14",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g14",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g14",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g15",
+      "agent": "general",
+      "case": "correct",
+      "check_passed": true,
+      "as_expected": true
+    },
+    {
+      "id": "g15",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    },
+    {
+      "id": "g15",
+      "agent": "general",
+      "case": "wrong",
+      "check_passed": false,
+      "as_expected": true
+    }
+  ]
+}

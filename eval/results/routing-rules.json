@@ -1,0 +1,1549 @@
+{
+  "command": "tutor-eval routing --mode rules --out eval/results/routing-rules.json",
+  "date_utc": "2026-12-08T04:10:25Z",
+  "commit": "fc29191",
+  "dataset": "eval/routing_set.jsonl",
+  "settings": {
+    "mode": "rules",
+    "threshold": 0.8
+  },
+  "metrics": {
+    "n": 150,
+    "correct": 135,
+    "accuracy": 0.9,
+    "clear_correct": 112,
+    "clear_n": 120,
+    "ambiguous_correct": 23,
+    "ambiguous_n": 30,
+    "confusion": {
+      "math": {
+        "math": 47,
+        "code": 0,
+        "general": 3
+      },
+      "code": {
+        "math": 4,
+        "code": 45,
+        "general": 1
+      },
+      "general": {
+        "math": 5,
+        "code": 2,
+        "general": 43
+      }
+    },
+    "per_source": {
+      "rules": {
+        "n": 150,
+        "correct": 135
+      }
+    },
+    "per_label_recall": {
+      "math": 0.94,
+      "code": 0.9,
+      "general": 0.86
+    }
+  },
+  "results": [
+    {
+      "id": "r001",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:coefficient, math:equation, math:numbers"
+    },
+    {
+      "id": "r002",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9965,
+      "reason": "rules fired: math:power-notation, math:coefficient, math:equation, math:arithmetic, math:math-noun, math:numbers"
+    },
+    {
+      "id": "r003",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8908,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:math-function, general:explain"
+    },
+    {
+      "id": "r004",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9951,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r005",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9647,
+      "reason": "rules fired: math:math-verb, math:calculus-noun, math:math-function"
+    },
+    {
+      "id": "r006",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9931,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:arithmetic, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r007",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9951,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r008",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9334,
+      "reason": "rules fired: math:power-notation, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r009",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9904,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:math-function, math:numbers"
+    },
+    {
+      "id": "r010",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.411,
+      "reason": "rules fired: math:numbers"
+    },
+    {
+      "id": "r011",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: math:math-noun, math:numbers"
+    },
+    {
+      "id": "r012",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.411,
+      "reason": "rules fired: math:numbers"
+    },
+    {
+      "id": "r013",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:coefficient, math:equation, math:numbers"
+    },
+    {
+      "id": "r014",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5248,
+      "reason": "rules fired: math:compute-verb, math:math-noun, general:explain"
+    },
+    {
+      "id": "r015",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: math:compute-verb"
+    },
+    {
+      "id": "r016",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:coefficient"
+    },
+    {
+      "id": "r017",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5248,
+      "reason": "rules fired: math:compute-verb, math:math-noun, general:explain"
+    },
+    {
+      "id": "r018",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.787,
+      "reason": "rules fired: math:compute-verb, math:math-noun, math:numbers"
+    },
+    {
+      "id": "r019",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9904,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:math-function, math:numbers"
+    },
+    {
+      "id": "r020",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.4934,
+      "reason": "rules fired: math:math-noun"
+    },
+    {
+      "id": "r021",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: math:power-notation, math:numbers"
+    },
+    {
+      "id": "r022",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9987,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:coefficient, math:equation, math:arithmetic, math:numbers"
+    },
+    {
+      "id": "r023",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: math:calculus-noun"
+    },
+    {
+      "id": "r024",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r025",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.4418,
+      "reason": "rules fired: math:math-function, math:numbers, general:explain"
+    },
+    {
+      "id": "r026",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: math:calculus-noun, math:equation, math:math-function"
+    },
+    {
+      "id": "r027",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5248,
+      "reason": "rules fired: math:compute-verb, math:math-noun, general:explain"
+    },
+    {
+      "id": "r028",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:coefficient, math:equation, math:numbers"
+    },
+    {
+      "id": "r029",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9904,
+      "reason": "rules fired: math:math-verb, math:calculus-noun, math:coefficient, math:math-function, math:numbers"
+    },
+    {
+      "id": "r030",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.505,
+      "reason": "rules fired: math:math-noun, math:numbers, general:explain"
+    },
+    {
+      "id": "r031",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.411,
+      "reason": "rules fired: math:numbers"
+    },
+    {
+      "id": "r032",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: math:math-verb, math:power-notation"
+    },
+    {
+      "id": "r033",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9744,
+      "reason": "rules fired: math:math-verb, math:power-notation, math:math-function, math:numbers"
+    },
+    {
+      "id": "r034",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.6129,
+      "reason": "rules fired: math:numbers, general:explain"
+    },
+    {
+      "id": "r035",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: math:math-function, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r036",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.787,
+      "reason": "rules fired: math:math-verb, math:numbers"
+    },
+    {
+      "id": "r037",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: math:math-noun, math:numbers"
+    },
+    {
+      "id": "r038",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: math:math-function, math:numbers"
+    },
+    {
+      "id": "r039",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: math:arithmetic, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r040",
+      "label": "math",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.411,
+      "reason": "rules fired: math:numbers"
+    },
+    {
+      "id": "r041",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.505,
+      "reason": "rules fired: math:compute-verb, general:explain"
+    },
+    {
+      "id": "r042",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: math:compute-verb"
+    },
+    {
+      "id": "r043",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.3333,
+      "reason": "rules fired: none"
+    },
+    {
+      "id": "r044",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.4418,
+      "reason": "rules fired: math:compute-verb, math:numbers, general:explain"
+    },
+    {
+      "id": "r045",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8908,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:math-function, general:explain"
+    },
+    {
+      "id": "r046",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9647,
+      "reason": "rules fired: math:calculus-noun, math:power-notation, math:coefficient, math:numbers"
+    },
+    {
+      "id": "r047",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: math:power-notation, math:equation, math:numbers"
+    },
+    {
+      "id": "r048",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7552,
+      "reason": "rules fired: math:coefficient, math:compute-verb, math:math-noun, math:numbers, code:code-noun, general:explain"
+    },
+    {
+      "id": "r049",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: math:power-notation, math:compute-verb, math:numbers"
+    },
+    {
+      "id": "r050",
+      "label": "math",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6129,
+      "reason": "rules fired: math:equation, math:compute-verb, code:code-noun, general:history-fact"
+    },
+    {
+      "id": "r051",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r052",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:language"
+    },
+    {
+      "id": "r053",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r054",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:write-code, code:code-syntax"
+    },
+    {
+      "id": "r055",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r056",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5248,
+      "reason": "rules fired: code:language, general:explain"
+    },
+    {
+      "id": "r057",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r058",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.411,
+      "reason": "rules fired: math:numbers"
+    },
+    {
+      "id": "r059",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r060",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:language, code:write-code"
+    },
+    {
+      "id": "r061",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r062",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: math:equation, code:code-noun, code:code-syntax, general:explain"
+    },
+    {
+      "id": "r063",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r064",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r065",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:language, code:write-code"
+    },
+    {
+      "id": "r066",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r067",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8573,
+      "reason": "rules fired: math:numbers, code:code-noun, code:code-syntax"
+    },
+    {
+      "id": "r068",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.787,
+      "reason": "rules fired: code:write-code"
+    },
+    {
+      "id": "r069",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: code:code-noun"
+    },
+    {
+      "id": "r070",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r071",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7614,
+      "reason": "rules fired: math:equation, math:numbers, code:code-syntax, code:code-output"
+    },
+    {
+      "id": "r072",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9815,
+      "reason": "rules fired: code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r073",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:language"
+    },
+    {
+      "id": "r074",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r075",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:code-syntax"
+    },
+    {
+      "id": "r076",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r077",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.872,
+      "reason": "rules fired: math:math-noun, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r078",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.787,
+      "reason": "rules fired: code:write-code"
+    },
+    {
+      "id": "r079",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r080",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9514,
+      "reason": "rules fired: code:language, code:write-code"
+    },
+    {
+      "id": "r081",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r082",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.872,
+      "reason": "rules fired: math:math-noun, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r083",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r084",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:code-syntax"
+    },
+    {
+      "id": "r085",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:language"
+    },
+    {
+      "id": "r086",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: code:language"
+    },
+    {
+      "id": "r087",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.3333,
+      "reason": "rules fired: none"
+    },
+    {
+      "id": "r088",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r089",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5248,
+      "reason": "rules fired: code:language, general:explain"
+    },
+    {
+      "id": "r090",
+      "label": "code",
+      "ambiguous": false,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r091",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7261,
+      "reason": "rules fired: math:power-notation, math:equation, math:math-noun, math:numbers, code:language, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r092",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.7148,
+      "reason": "rules fired: math:math-noun, code:write-code"
+    },
+    {
+      "id": "r093",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.54,
+      "reason": "rules fired: math:arithmetic, math:numbers, code:language"
+    },
+    {
+      "id": "r094",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.7258,
+      "reason": "rules fired: math:compute-verb, math:math-noun"
+    },
+    {
+      "id": "r095",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.872,
+      "reason": "rules fired: math:math-noun, code:write-code, code:code-noun"
+    },
+    {
+      "id": "r096",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: code:language, code:code-noun"
+    },
+    {
+      "id": "r097",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.787,
+      "reason": "rules fired: code:write-code"
+    },
+    {
+      "id": "r098",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5315,
+      "reason": "rules fired: math:numbers, code:code-noun"
+    },
+    {
+      "id": "r099",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.9094,
+      "reason": "rules fired: code:write-code, code:code-noun"
+    },
+    {
+      "id": "r100",
+      "label": "code",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5248,
+      "reason": "rules fired: code:language, general:explain"
+    },
+    {
+      "id": "r101",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.735,
+      "reason": "rules fired: math:math-function, general:explain, general:science-noun"
+    },
+    {
+      "id": "r102",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.505,
+      "reason": "rules fired: code:code-noun, general:explain"
+    },
+    {
+      "id": "r103",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r104",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r105",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: general:science-noun"
+    },
+    {
+      "id": "r106",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r107",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.3333,
+      "reason": "rules fired: none"
+    },
+    {
+      "id": "r108",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r109",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r110",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r111",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r112",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r113",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r114",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: general:science-noun"
+    },
+    {
+      "id": "r115",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r116",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r117",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r118",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r119",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.505,
+      "reason": "rules fired: math:math-function, general:explain"
+    },
+    {
+      "id": "r120",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r121",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r122",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.3333,
+      "reason": "rules fired: none"
+    },
+    {
+      "id": "r123",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r124",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r125",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r126",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: general:science-noun"
+    },
+    {
+      "id": "r127",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r128",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r129",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r130",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r131",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r132",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r133",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.878,
+      "reason": "rules fired: general:explain, general:history-fact"
+    },
+    {
+      "id": "r134",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.735,
+      "reason": "rules fired: math:math-function, general:explain, general:science-noun"
+    },
+    {
+      "id": "r135",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r136",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: general:science-noun"
+    },
+    {
+      "id": "r137",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.8376,
+      "reason": "rules fired: general:explain, general:science-noun"
+    },
+    {
+      "id": "r138",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r139",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.505,
+      "reason": "rules fired: math:math-function, general:explain"
+    },
+    {
+      "id": "r140",
+      "label": "general",
+      "ambiguous": false,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.3333,
+      "reason": "rules fired: none"
+    },
+    {
+      "id": "r141",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.5761,
+      "reason": "rules fired: code:code-noun"
+    },
+    {
+      "id": "r142",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.505,
+      "reason": "rules fired: math:math-function, general:explain"
+    },
+    {
+      "id": "r143",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r144",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.505,
+      "reason": "rules fired: math:calculus-noun, code:code-noun"
+    },
+    {
+      "id": "r145",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:history-fact"
+    },
+    {
+      "id": "r146",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r147",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r148",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "code",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.5248,
+      "reason": "rules fired: code:language, general:explain"
+    },
+    {
+      "id": "r149",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "general",
+      "correct": true,
+      "source": "rules",
+      "confidence": 0.6548,
+      "reason": "rules fired: general:explain"
+    },
+    {
+      "id": "r150",
+      "label": "general",
+      "ambiguous": true,
+      "predicted": "math",
+      "correct": false,
+      "source": "rules",
+      "confidence": 0.4418,
+      "reason": "rules fired: math:calculus-noun, general:explain"
+    }
+  ]
+}
