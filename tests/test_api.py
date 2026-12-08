@@ -28,7 +28,9 @@ def test_ask_needs_llm(settings: Settings) -> None:
 
 def test_route_works_without_llm(settings: Settings) -> None:
     client = TestClient(create_app(settings))
-    body = client.post("/v1/route", json={"question": "Write a Python function to merge two lists"}).json()
+    body = client.post(
+        "/v1/route", json={"question": "Write a Python function to merge two lists"}
+    ).json()
     assert body["label"] == "code"
 
 

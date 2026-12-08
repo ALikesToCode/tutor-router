@@ -14,7 +14,9 @@ def test_extract_json_variants() -> None:
 
 
 def test_extract_code_blocks_keeps_context() -> None:
-    blocks = extract_code_blocks("Code:\n```python\nx = 1\n```\nTests:\n```python\nassert x == 1\n```")
+    blocks = extract_code_blocks(
+        "Code:\n```python\nx = 1\n```\nTests:\n```python\nassert x == 1\n```"
+    )
     assert [b.body.strip() for b in blocks] == ["x = 1", "assert x == 1"]
     assert "Tests" in blocks[1].preceding_text
 

@@ -8,11 +8,15 @@ from tutor_router.config import Settings
 from tutor_router.llm import LLMError, ScriptedLLM
 from tutor_router.service import build_tutor
 
-QUAD = dict(task="solve", variables=["x"], equations=["x**2 - 5*x + 6 = 0"], final_answer="x = 2 or x = 3")
+QUAD = dict(
+    task="solve", variables=["x"], equations=["x**2 - 5*x + 6 = 0"], final_answer="x = 2 or x = 3"
+)
 
 
 def test_math_verified_first_try(settings: Settings) -> None:
-    llm = ScriptedLLM([math_reply(**QUAD, solutions=[{"x": "2"}, {"x": "3"}], explanation="Factor it.")])
+    llm = ScriptedLLM(
+        [math_reply(**QUAD, solutions=[{"x": "2"}, {"x": "3"}], explanation="Factor it.")]
+    )
     result = build_tutor(settings, llm).ask("Solve x^2 - 5x + 6 = 0")
     assert result.status == "verified"
     assert result.agent == "math"
@@ -60,7 +64,9 @@ def test_no_usable_reply_is_failed(settings: Settings) -> None:
 
 
 def test_code_with_generated_tests(settings: Settings) -> None:
-    reply = code_reply("def add(a, b):\n    return a + b", "assert add(2, 3) == 5\nassert add(-1, 1) == 0")
+    reply = code_reply(
+        "def add(a, b):\n    return a + b", "assert add(2, 3) == 5\nassert add(-1, 1) == 0"
+    )
     result = build_tutor(settings, ScriptedLLM([reply])).ask("Write a Python function add(a, b)")
     assert result.status == "verified"
     assert result.agent == "code"
@@ -83,13 +89,17 @@ def test_code_must_pass_user_tests(settings: Settings) -> None:
 
 def test_code_without_tests_is_never_verified(settings: Settings) -> None:
     reply = code_reply("def add(a, b):\n    return a + b", None)
-    result = build_tutor(settings, ScriptedLLM([reply] * 3)).ask("Write a Python function add(a, b)")
+    result = build_tutor(settings, ScriptedLLM([reply] * 3)).ask(
+        "Write a Python function add(a, b)"
+    )
     assert result.status == "unverified"
     assert "no assert tests" in result.check.summary
 
 
 def _general_reply(quote: str, answer: str, pid: str = "french-revolution#2") -> str:
-    return json.dumps({"supported": True, "answer": answer, "citations": [{"id": pid, "quote": quote}]})
+    return json.dumps(
+        {"supported": True, "answer": answer, "citations": [{"id": pid, "quote": quote}]}
+    )
 
 
 def test_general_with_verbatim_quote_is_verified(settings: Settings) -> None:
@@ -123,13 +133,18 @@ def test_general_without_supporting_passage_is_not_sure(settings: Settings) -> N
 
 def test_general_model_says_unsupported(settings: Settings) -> None:
     llm = ScriptedLLM(['{"supported": false, "answer": "", "citations": []}'])
-    result = build_tutor(settings, llm).ask("What did Watt patent about cell walls?", route="general")
+    result = build_tutor(settings, llm).ask(
+        "What did Watt patent about cell walls?", route="general"
+    )
     assert result.status == "not_sure"
 
 
 def test_stream_events_order(settings: Settings) -> None:
     llm = ScriptedLLM(
-        [math_reply(**QUAD, solutions=[{"x": "2"}]), math_reply(**QUAD, solutions=[{"x": "2"}, {"x": "3"}])]
+        [
+            math_reply(**QUAD, solutions=[{"x": "2"}]),
+            math_reply(**QUAD, solutions=[{"x": "2"}, {"x": "3"}]),
+        ]
     )
     events = [name for name, _ in build_tutor(settings, llm).events("Solve x^2 - 5x + 6 = 0")]
     assert events == ["route", "attempt", "check", "attempt", "check", "result"]

@@ -21,4 +21,4 @@ def test_unrelated_query_scores_low() -> None:
 def test_tokens_and_normalize() -> None:
     assert tokens("The Cells are dividing") == ["cell", "dividin"]
     assert tokens("mitochondrion") == tokens("mitochondria")
-    assert normalize("It’s  the   Sun, really!") == "it's the sun really"
+    assert normalize("It\u2019s  the   Sun, really!") == "it's the sun really"

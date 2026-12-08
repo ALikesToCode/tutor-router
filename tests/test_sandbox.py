@@ -54,7 +54,9 @@ def test_writes_inside_the_work_dir_are_allowed() -> None:
 
 
 def test_timeout_kills_the_run() -> None:
-    run = run_python_tests("def spin():\n    while True:\n        pass\n", "assert spin()", timeout_s=1)
+    run = run_python_tests(
+        "def spin():\n    while True:\n        pass\n", "assert spin()", timeout_s=1
+    )
     assert run.timed_out
     assert not run.passed
 

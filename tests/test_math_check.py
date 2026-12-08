@@ -7,36 +7,79 @@ import pytest
 from tutor_router.checks.math_check import check_math, match_math_reference
 
 GOOD: list[dict[str, Any]] = [
-    {"task": "solve", "variables": ["x"], "equations": ["x**2 - 5*x + 6 = 0"], "solutions": [{"x": "2"}, {"x": "3"}]},
-    {"task": "solve", "variables": ["x", "y"], "equations": ["x + y = 10", "x - y = 2"], "solutions": [{"x": "6", "y": "4"}]},
+    {
+        "task": "solve",
+        "variables": ["x"],
+        "equations": ["x**2 - 5*x + 6 = 0"],
+        "solutions": [{"x": "2"}, {"x": "3"}],
+    },
+    {
+        "task": "solve",
+        "variables": ["x", "y"],
+        "equations": ["x + y = 10", "x - y = 2"],
+        "solutions": [{"x": "6", "y": "4"}],
+    },
     {"task": "solve", "variables": ["x"], "equations": ["x**2 + 1 = 0"], "solutions": []},
-    {"task": "derivative", "variables": ["x"], "expression": "x*sin(x)", "answer": "sin(x) + x*cos(x)"},
-    {"task": "derivative", "variables": ["x"], "expression": "x**4", "order": 2, "answer": "12*x**2"},
+    {
+        "task": "derivative",
+        "variables": ["x"],
+        "expression": "x*sin(x)",
+        "answer": "sin(x) + x*cos(x)",
+    },
+    {
+        "task": "derivative",
+        "variables": ["x"],
+        "expression": "x**4",
+        "order": 2,
+        "answer": "12*x**2",
+    },
     {"task": "integral", "variables": ["x"], "expression": "2*x*exp(x**2)", "answer": "exp(x**2)"},
-    {"task": "integral", "variables": ["x"], "expression": "x**2", "lower": "0", "upper": "3", "answer": "9"},
+    {
+        "task": "integral",
+        "variables": ["x"],
+        "expression": "x**2",
+        "lower": "0",
+        "upper": "3",
+        "answer": "9",
+    },
     {"task": "limit", "variables": ["x"], "expression": "sin(x)/x", "point": "0", "answer": "1"},
     {"task": "evaluate", "expression": "17*23", "answer": "391"},
     {"task": "simplify", "variables": ["x"], "expression": "(x**2 - 1)/(x - 1)", "answer": "x + 1"},
     {"task": "factor", "variables": ["x"], "expression": "x**2 - 9", "answer": "(x - 3)*(x + 3)"},
 ]
 BAD: list[dict[str, Any]] = [
-    {"task": "solve", "variables": ["x"], "equations": ["x**2 - 5*x + 6 = 0"], "solutions": [{"x": "2"}]},
+    {
+        "task": "solve",
+        "variables": ["x"],
+        "equations": ["x**2 - 5*x + 6 = 0"],
+        "solutions": [{"x": "2"}],
+    },
     {"task": "solve", "variables": ["x"], "equations": ["2*x = 7"], "solutions": [{"x": "3"}]},
     {"task": "derivative", "variables": ["x"], "expression": "x*sin(x)", "answer": "x*cos(x)"},
     {"task": "integral", "variables": ["x"], "expression": "x**2", "answer": "x**3"},
-    {"task": "limit", "variables": ["x"], "expression": "(1 + 1/x)**x", "point": "oo", "answer": "1"},
+    {
+        "task": "limit",
+        "variables": ["x"],
+        "expression": "(1 + 1/x)**x",
+        "point": "oo",
+        "answer": "1",
+    },
     {"task": "evaluate", "expression": "17*23", "answer": "381"},
     {"task": "factor", "variables": ["x"], "expression": "x**2 - 9", "answer": "x**2 - 9"},
 ]
 
 
-@pytest.mark.parametrize("task", GOOD, ids=lambda t: f"{t['task']}-{t.get('expression') or t.get('equations')}")
+@pytest.mark.parametrize(
+    "task", GOOD, ids=lambda t: f"{t['task']}-{t.get('expression') or t.get('equations')}"
+)
 def test_correct_answers_pass(task: dict[str, Any]) -> None:
     result = check_math(task, timeout_s=60)
     assert result["passed"], result
 
 
-@pytest.mark.parametrize("task", BAD, ids=lambda t: f"{t['task']}-{t.get('expression') or t.get('equations')}")
+@pytest.mark.parametrize(
+    "task", BAD, ids=lambda t: f"{t['task']}-{t.get('expression') or t.get('equations')}"
+)
 def test_wrong_answers_fail(task: dict[str, Any]) -> None:
     result = check_math(task, timeout_s=60)
     assert not result["passed"], result
@@ -66,9 +109,15 @@ def test_timeout_is_reported() -> None:
 
 def test_reference_matching() -> None:
     assert match_math_reference(
-        {"answer": "x**3/3 + 7"}, {"kind": "antiderivative", "value": "x**3/3", "variables": ["x"]}, timeout_s=60
+        {"answer": "x**3/3 + 7"},
+        {"kind": "antiderivative", "value": "x**3/3", "variables": ["x"]},
+        timeout_s=60,
     )
     assert match_math_reference(
-        {"solutions": [{"x": "3"}, {"x": "2"}]}, {"kind": "solutions", "solutions": ["2", "3"], "variables": ["x"]}, timeout_s=60
+        {"solutions": [{"x": "3"}, {"x": "2"}]},
+        {"kind": "solutions", "solutions": ["2", "3"], "variables": ["x"]},
+        timeout_s=60,
     )
-    assert not match_math_reference({"answer": "390"}, {"kind": "expression", "value": "391"}, timeout_s=60)
+    assert not match_math_reference(
+        {"answer": "390"}, {"kind": "expression", "value": "391"}, timeout_s=60
+    )
