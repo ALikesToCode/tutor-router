@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Type-check
+        run: uv run mypy
+      - name: Test
+        run: uv run pytest
+      - name: Offline evaluation matches the committed results
+        run: |
+          uv run tutor-eval routing --mode rules --compare eval/results/routing-rules.json
+          uv run tutor-eval checks --compare eval/results/checks.json
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: docker build -t tutor-router .
+      - name: Start and wait for the health check
+        run: |
+          docker run -d --name tutor -p 8000:8000 --health-interval 2s tutor-router
+          for _ in $(seq 1 30); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' tutor)
+            echo "health: $status"
+            [ "$status" = healthy ] && break
+            sleep 2
+          done
+          [ "$status" = healthy ] || { docker logs tutor; exit 1; }
+          curl -fsS http://127.0.0.1:8000/health
+          curl -fsS -X POST http://127.0.0.1:8000/v1/route -H 'Content-Type: application/json' \
+            -d '{"question": "Integrate x^2 from 0 to 3"}'
