@@ -134,7 +134,9 @@ only shown after its check has run.
 - `not_sure`: the general agent found no passage that supports an answer.
 - `failed`: no attempt produced a usable reply (for example, the model endpoint kept erroring).
 
-Here is a real response from one run, shortened. SymPy rejected the first attempt and passed the second:
+Here is a real response from one run, shortened. SymPy rejected the first attempt and passed the
+second. It came from a build just before the check gained a second detail line; the current
+version also reports "the set is complete: it matches the solutions SymPy finds".
 
 ```json
 {
