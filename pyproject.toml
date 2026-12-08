@@ -1,0 +1,59 @@
+[project]
+name = "tutor-router"
+version = "0.1.0"
+description = "A study helper that routes each question to a math, code or reading agent and only calls an answer checked when a machine check passes."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Abhyudaya Baiju Tharakan", email = "talksto@abhyu.in" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "langgraph>=1.2.25",
+    "openai>=3.66.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "sympy>=1.14.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+tutor-router = "tutor_router.cli:main"
+tutor-eval = "tutor_router.evaluation.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# Long regex and message strings read better unwrapped; the formatter handles code.
+ignore = ["E501", "SIM905"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["tutor_router"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["sympy", "sympy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
