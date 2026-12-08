@@ -143,6 +143,7 @@ class Tutor:
                 number=a.number,
                 passed=a.check.passed,
                 summary=a.check.summary,
+                details=a.check.details,
                 model=a.draft.model if a.draft else None,
             )
             for a in attempts

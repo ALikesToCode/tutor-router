@@ -51,6 +51,7 @@ class AttemptSummary(BaseModel):
     number: int
     passed: bool
     summary: str
+    details: list[str] = Field(default_factory=list)
     model: str | None = None
 
 

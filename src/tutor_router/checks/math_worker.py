@@ -250,6 +250,8 @@ def check_solve(task: dict[str, Any]) -> dict[str, Any]:
                 details.append(f"missing solution(s): {shown}")
             elif not claimed:
                 details.append("SymPy also finds no " + ("real " if want_real else "") + "solution")
+            else:
+                details.append("the set is complete: it matches the solutions SymPy finds")
     if not claimed and complete is not True:
         ok = False
         details.append("no solutions given and SymPy could not confirm that none exist")
