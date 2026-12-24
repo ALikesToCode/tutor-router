@@ -3,7 +3,7 @@ name = "tutor-router"
 version = "0.1.0"
 description = "A study helper that routes each question to a math, code or reading agent and only calls an answer checked when a machine check passes."
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MIT-NoAI-NC-1.0"
 license-files = ["LICENSE"]
 authors = [
     { name = "Abhyudaya Baiju Tharakan", email = "talksto@abhyu.in" }
